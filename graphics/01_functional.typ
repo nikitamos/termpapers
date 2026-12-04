@@ -1,3 +1,7 @@
+// Функциональная схема аппаратно-программной системы
+// пространственного манипулятора.
+// Оформление графического материала по СТП БГУИР 01-2024.
+
 #import "../bsuir_typst/lib/stp2024.typ"
 #import "@preview/cetz:0.3.4": canvas, draw
 #import draw: *
@@ -111,12 +115,14 @@
   mark: (end: ">", fill: black, scale: 1.0),
 )
 
-#stp2024.frame(paper: "a4", flipped: false, type: "а", config: conf)[
+#stp2024.frame(paper: "a4", flipped: false, type: "а", config: conf, font: "GOST Common")[
   #place(
     top + center,
     dy: 8mm,
     canvas(length: 1cm, {
-      set-style(stroke: (paint: black, thickness: 0.9pt), fill: white)
+      // Заливка задаётся явно у каждой фигуры — иначе незамкнутые
+      // ломаные получат белую заливку и «перекроют» границы блоков.
+      set-style(stroke: (paint: black, thickness: 0.9pt))
 
       let cx = 0
 
@@ -178,7 +184,6 @@
         [Применение вращения к объекту в Blender],
       )
 
-      // Основной поток сверху вниз
       // Основной поток сверху вниз
       arrow((cx, 2.2), (cx, 1.2))
       arrow((cx, -0.2), (-3.2, -1.2))
