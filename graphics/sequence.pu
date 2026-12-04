@@ -28,21 +28,31 @@ end box
 
 autonumber
 
-== Подключение и подписка ==
+== Инициализация устройства клиентской службой ==
 
-User -> Sensors : вращает шар
-App -> Client : запросить поток ориентаций
-Client -> Service : RawRotations()\n(Unix socket / Named Pipe)
+Service -> Service : запуск службы
 Service -> USB : открыть HID-интерфейс
+Service -> USB : открыть CDC-ACM
 Service -> Service : загрузить профиль\nиз хранилища хоста
 Service -> USB : передать выбранный\nпрофиль калибровки
 USB -> FW : записать профиль в ОЗУ
 FW --> USB : подтверждение
 USB --> Service : подтверждение
+Service -> Service : устройство инициализировано\n(до действий пользователя)
+
+== Подключение приложения ==
+
+App -> Client : подключиться к службе
+Client -> Service : установить соединение\n(Unix socket / Named Pipe)
+Service --> Client : соединение установлено
+App -> Client : запросить поток ориентаций
+Client -> Service : RawRotations()
 Service --> Client : поток открыт
 Client --> App : поток открыт
 
 == Ввод ориентации ==
+
+User -> Sensors : вращает шар
 
 loop Пока устройство подключено
 
@@ -76,17 +86,17 @@ opt По запросу пользователя
 
 end
 
-note over App, FW
-  После калибровки профиль считывается на хост
-  и может быть передан обратно на устройство.
-  Ошибки передаются через HID и доступны через LastLog(level).
-end note
+' note over App, FW
+'   После калибровки профиль считывается на хост
+'   и может быть передан обратно на устройство.
+'   Ошибки передаются через HID и доступны через LastLog(level).
+' end note
 
-note over Service
-  WatchLogs(level) передаёт журнал устройства через CDC-ACM;
-  RawPositions() возвращает поток перемещений аналогично
-  RawRotations(). Служба поддерживает одновременную работу
-  нескольких приложений.
-end note
+' note over Service
+'   WatchLogs(level) передаёт журнал устройства через CDC-ACM;
+'   RawPositions() возвращает поток перемещений аналогично
+'   RawRotations(). Служба поддерживает одновременную работу
+'   нескольких приложений.
+' end note
 
 @enduml
