@@ -1,0 +1,92 @@
+@startuml
+!theme plain
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 160
+hide footbox
+
+title UML-диаграмма последовательности\nВвод ориентации и калибровка устройства
+
+actor "Пользователь" as User
+
+box "Персональный компьютер" #FFFFFF
+participant "Приложение\n(Blender / утилита)" as App
+participant "gRPC-клиент\n(клиентская\nбиблиотека)" as Client
+participant "Клиентская\nслужба" as Service
+participant "USB-стек ОС\n(HID / CDC-ACM)" as USB
+end box
+
+box "Устройство" #FFFFFF
+participant "Прошивка\nSTM32F411" as FW
+participant "Магнитометры\nTLE493D" as Sensors
+end box
+
+autonumber
+
+== Подключение и подписка ==
+
+User -> Sensors : вращает шар
+App -> Client : запросить поток ориентаций
+Client -> Service : RawRotations()\n(Unix socket / Named Pipe)
+Service -> USB : открыть HID-интерфейс
+Service -> Service : загрузить профиль\nиз хранилища хоста
+Service -> USB : передать выбранный\nпрофиль калибровки
+USB -> FW : записать профиль в ОЗУ
+FW --> USB : подтверждение
+USB --> Service : подтверждение
+Service --> Client : поток открыт
+Client --> App : поток открыт
+
+== Ввод ориентации ==
+
+loop Пока устройство подключено
+
+  FW -> Sensors : запрос измерений (I2C)
+  Sensors --> FW : векторы магнитной индукции
+  FW -> FW : фильтрация и определение\nориентации (задача Вахбы)
+  FW -> USB : HID-отчёт
+  USB -> Service : HID-отчёт
+  Service -> Service : разбор отчёта
+  Service --> Client : RawRotations
+  Client --> App : ориентация\n(кватернион / углы Эйлера)
+  App -> App : применить вращение\nк объекту или камере
+
+end
+
+== Калибровка ==
+
+opt По запросу пользователя
+
+  App -> Client : StartCalibration()
+  Client -> Service : StartCalibration()
+  Service -> USB : HID-команда
+  USB -> FW : HID-команда
+  FW -> Sensors : сбор измерений (5 с)
+  Sensors --> FW : измерения
+  FW -> FW : расчёт поправок,\nзапись в ОЗУ
+  FW -> USB : HID-отчёт о статусе
+  USB -> Service : статус (успех / ошибка)
+  Service --> Client : CalibrationStatus
+  Client --> App : результат калибровки
+
+end
+
+note over App, FW
+  После калибровки профиль считывается на хост
+  и может быть передан обратно на устройство.
+  Ошибки передаются через HID и доступны через LastLog(level).
+end note
+
+note over Service
+  WatchLogs(level) передаёт журнал устройства через CDC-ACM;
+  RawPositions() возвращает поток перемещений аналогично
+  RawRotations(). Служба поддерживает одновременную работу
+  нескольких приложений.
+end note
+
+@enduml
