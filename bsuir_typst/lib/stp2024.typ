@@ -729,7 +729,7 @@
 
   let cnt = counter("appendix")
   let cnt_disp = upper(ru_alph.at(cnt.get().at(0)))
-  let atype = args.at("type")
+  let atype = args.at("type", default: "обязательное")
   let aname = args.at("title")
   let alabel = args.at("label", default:none)
   if alabel != none and type(alabel) != label {

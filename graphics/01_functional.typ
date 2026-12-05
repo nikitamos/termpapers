@@ -115,7 +115,7 @@
   mark: (end: ">", fill: black, scale: 1.0),
 )
 
-#stp2024.frame(paper: "a4", flipped: false, type: "а", config: conf, font: "GOST Common")[
+#stp2024.frame(paper: "a4", flipped: false, type: "а", config: conf, font: "GOST type B")[
   #place(
     top + center,
     dy: 8mm,
