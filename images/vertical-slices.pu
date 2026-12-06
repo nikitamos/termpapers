@@ -1,0 +1,53 @@
+@startuml
+!theme plain
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 12
+skinparam dpi 200
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam nodesep 10
+skinparam ranksep 30
+hide stereotype
+hide footbox
+
+' Диаграмма компонентов вертикальных срезов
+
+package "Устройство (STM32F411)" {
+  package "Срез ориентации" {
+    [Магнитометры] as Mag
+    [Определение ориентации] as Orient
+  }
+  package "Срез позиционирования" {
+    [Датчики положения] as PosSensors
+    [Определение позиции] as Position
+  }
+}
+
+[Общий интерфейс\nустройство — ПК\nUSB HID / CDC-ACM] as IFace
+
+package "Персональный компьютер" {
+  [Клиентская служба\n(gRPC-сервер)] as Service
+
+  [Утилита управления\nи калибровки] as Util
+  [Приложение\nвизуализации] as Viewer
+  [Blender] as Blender
+  [FreeCAD] as FreeCAD
+}
+
+Mag --> Orient
+PosSensors --> Position
+
+Orient --> IFace : HID
+Position --> IFace : HID
+
+IFace --> Service
+
+Service --> Util : gRPC
+Service --> Viewer : gRPC
+Service --> Blender : gRPC
+Service --> FreeCAD : gRPC
+
+@enduml
