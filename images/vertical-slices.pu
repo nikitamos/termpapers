@@ -8,22 +8,16 @@ skinparam defaultFontSize 12
 skinparam dpi 200
 skinparam componentStyle rectangle
 skinparam packageStyle rectangle
-skinparam nodesep 10
-skinparam ranksep 30
+skinparam nodesep 25
+skinparam ranksep 35
 hide stereotype
 hide footbox
 
 ' Диаграмма компонентов вертикальных срезов
 
 package "Устройство (STM32F411)" {
-  package "Срез ориентации" {
-    [Магнитометры] as Mag
-    [Определение ориентации] as Orient
-  }
-  package "Срез позиционирования" {
-    [Датчики положения] as PosSensors
-    [Определение позиции] as Position
-  }
+  [Срез ориентации\nмагнитометры → определение ориентации] as Orient
+  [Срез позиционирования\nдатчики положения → определение позиции] as Position
 }
 
 [Общий интерфейс\nустройство — ПК\nUSB HID / CDC-ACM] as IFace
@@ -31,23 +25,16 @@ package "Устройство (STM32F411)" {
 package "Персональный компьютер" {
   [Клиентская служба\n(gRPC-сервер)] as Service
 
-  [Утилита управления\nи калибровки] as Util
-  [Приложение\nвизуализации] as Viewer
   [Blender] as Blender
-  [FreeCAD] as FreeCAD
+  [Приложение контроля\nсостояния] as Monitor
 }
-
-Mag --> Orient
-PosSensors --> Position
 
 Orient --> IFace : HID
 Position --> IFace : HID
 
 IFace --> Service
 
-Service --> Util : gRPC
-Service --> Viewer : gRPC
 Service --> Blender : gRPC
-Service --> FreeCAD : gRPC
+Service --> Monitor : gRPC
 
 @enduml
