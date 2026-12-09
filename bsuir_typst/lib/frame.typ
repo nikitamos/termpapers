@@ -70,38 +70,57 @@
   let main-caption(config) = if type == "а" or type == "a"{ 
     // Основная надпись типа 'a'
     table(
-    columns: (7mm, 10mm, 23mm, 15mm, 10mm, 70mm, 5mm, 5mm, 5mm, 5mm, 12mm, 18mm),
-    rows: (5mm,) * 11,
-    align: center + horizon,
-    stroke: 1pt,
+      columns: (7mm, 10mm, 23mm, 15mm, 10mm, 70mm, 5mm, 5mm, 5mm, 5mm, 12mm, 18mm),
+      rows: (5mm,) * 11,
+      align: center + horizon,
+      stroke: 1pt,
 
-    [], [], [], [], [],
+      [], [], [], [], [],
 
-    cell(colspan: 7, rowspan: 3,  [#config.doc-number]),
+      cell(colspan: 7, rowspan: 3, [#text(size: 5mm)[#config.doc-number]]),
 
-    [], [], [], [], [],
+      [], [], [], [], [],
 
-    [], [], [], [], [],
+      [], [], [], [], [],
 
-    [], [], [], [], [],
+      [], [], [], [], [],
 
-    cell(rowspan: 5, [#config.title.join(linebreak()) \ #config.doc-type]),
+      cell(rowspan: 5, [#text(size: 12pt)[#config.title.join(linebreak()) \ #config.doc-type]]),
 
-    cell(colspan: 3)[Лит.], cell(colspan:2)[Масса], [Маштаб],
+      cell(colspan: 3)[Лит.], cell(colspan: 2)[Масса], [Маштаб],
 
-    [Изм.], [Л.], [№ докум.], [Подп.], [Дата], cell(rowspan:3)[],  cell(rowspan:3)[#config.lit], cell(rowspan:3)[], cell(rowspan:3, colspan:2)[], cell(rowspan:3)[],
+      [Изм.],
+      [Л.],
+      [№ докум.],
+      [Подп.],
+      [Дата],
+      cell(rowspan: 3)[],
+      cell(rowspan: 3)[#config.lit],
+      cell(rowspan: 3)[],
+      cell(rowspan: 3, colspan: 2)[],
+      cell(rowspan: 3)[],
 
-    cell(colspan: 2, role-cell[Разраб.]), role-cell[#config.developer], [], [],  
+      cell(colspan: 2, role-cell[Разраб.]), role-cell[#config.developer], [], [],
 
-    cell(colspan: 2, role-cell[Пров.]), role-cell[#config.reviewer], [], [],  
+      cell(colspan: 2, role-cell[Пров.]), role-cell[#config.reviewer], [], [],
 
-    cell(colspan: 2, role-cell[Т. контр]), [], [], [], cell(colspan:4)[ Лист #config.current-page], cell(colspan:2)[Листов #config.total-pages],
+      cell(colspan: 2, role-cell[Т. контр]),
+      [],
+      [],
+      [],
+      cell(colspan: 4)[ Лист #config.current-page],
+      cell(colspan: 2)[Листов #config.total-pages],
 
-    cell(colspan: 2, role-cell[Рецен.]), [],[],[], cell(rowspan:3)[], cell(colspan: 6, rowspan: 3,  [#config.department-group]),
+      cell(colspan: 2, role-cell[Рецен.]),
+      [],
+      [],
+      [],
+      cell(rowspan: 3)[],
+      cell(colspan: 6, rowspan: 3, [#config.department-group]),
 
-    cell(colspan: 2, role-cell[Н.контр.]), role-cell[#config.norm-control], [], [],
+      cell(colspan: 2, role-cell[Н.контр.]), role-cell[#config.norm-control], [], [],
 
-    cell(colspan: 2, role-cell[Утв]), role-cell[#config.approver], [], [],
+      cell(colspan: 2, role-cell[Утв]), role-cell[#config.approver], [], [],
     )
 
   } else if type == "б" or type == "b" {

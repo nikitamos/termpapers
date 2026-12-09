@@ -100,11 +100,11 @@
 // #stp2024.heading_unnumbered[Список литературных источников]
 // Приложения (Ведомость документов, листинг программного кода и др.).
 #stp2024.appendix(title: "Справка о проверке на заимствования")[] <sec:antiplagiat>
-#stp2024.appendix(title: "Листинг программного кода")[] <sec:listing>
-#stp2024.appendix(title: "Функциональная схема алгоритма, реализующего программное средство")[] <sec:funcscheme>
-#stp2024.appendix(title: "Блок-схема алгоритма, реализующего программное средство")[] <sec:blockscheme>
+#stp2024.appendix(title: "Листинг программного кода", label: <sec:listing>)[]
+#stp2024.appendix(title: "Функциональная схема алгоритма, реализующего программное средство", label: <sec:funcscheme>)[]
+#stp2024.appendix(title: "Блок-схема алгоритма, реализующего программное средство", label: <sec:blockscheme>)[]
 // Плакаты: без рамки с названием сверху,
 // штамп на обороте
-#stp2024.appendix(title: "Принципиальная схема модуля ориентации")[] <sec:princsceheme>
-#stp2024.appendix(title: "UML-диаграмма последовательности")[] <sec:umlseq>
+#stp2024.appendix(title: "Принципиальная схема модуля ориентации", label: <sec:princsceheme>)[]
+#stp2024.appendix(title: "UML-диаграмма последовательности", label: <sec:umlseq>)[] 
 // #stp2024.heading_unnumbered([Ведомость документов])
