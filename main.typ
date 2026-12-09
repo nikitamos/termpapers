@@ -2,13 +2,9 @@
 // Typst и lib/stp2024.typ
 
 #import "bsuir_typst/lib/stp2024.typ"
-#import "common.typ": itl, todo
-#show image: it => box(
-  stroke: 1pt + black,
-  inset: 0pt,
-  radius: 0pt,
-  it,
-)
+#import "common.typ": image_box, itl, todo
+
+#show image: image_box
 // Применить стиль оформления по СТП
 #show: stp2024.template
 

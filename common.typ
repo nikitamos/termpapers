@@ -4,3 +4,9 @@
   body
 }
 #let bm(body) = $overline(bold(body))$;
+#let image_box = (it, inset: 0mm) => box(
+  stroke: 1pt + black,
+  inset: inset,
+  radius: 0pt,
+  it,
+);
